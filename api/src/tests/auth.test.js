@@ -19,7 +19,7 @@ afterAll(async () => {
 }, 15000);
 
 describe("Test mot de passe valide inscription", () => {
-  test("Refus d'un mot de passe < 12 caractères", async () => {
+  test("TEST-PWD-001 : Refus d'un mot de passe < 12 caractères", async () => {
     const user = {
       email: "test@efrei.net",
       username: "testUser",
@@ -31,7 +31,8 @@ describe("Test mot de passe valide inscription", () => {
       "Password must be at least 12 characters",
     );
   });
-  test("Refus d'un mot de passe ne contenant pas au moins 1 chiffre", async () => {
+
+  test("TEST-PWD-002 : Refus d'un mot de passe ne contenant pas au moins 1 chiffre", async () => {
     const user = {
       email: "test@efrei.net",
       username: "testUser",
@@ -43,7 +44,8 @@ describe("Test mot de passe valide inscription", () => {
       "Password must contain at least one number",
     );
   });
-  test("Refus d'un mot de passe ne contenant pas au moins une majuscule", async () => {
+
+  test("TEST-PWD-003 : Refus d'un mot de passe ne contenant pas au moins une majuscule", async () => {
     const user = {
       email: "test@efrei.net",
       username: "testUser",
@@ -55,7 +57,8 @@ describe("Test mot de passe valide inscription", () => {
       "Password must contain at least one uppercase letter",
     );
   });
-  test("Refus d'un mot de passe ne contenant pas au moins un caractère spécial", async () => {
+
+  test("TEST-PWD-004 : Refus d'un mot de passe ne contenant pas au moins un caractère spécial", async () => {
     const user = {
       email: "test@efrei.net",
       username: "testUser",
@@ -67,7 +70,8 @@ describe("Test mot de passe valide inscription", () => {
       "Password must contain at least one special character",
     );
   });
-  test("Acceptation d'un mot de passe respectant toutes les règles sur le format du mot de passe", async () => {
+
+  test("TEST-PWD-005 : Acceptation d'un mot de passe respectant toutes les règles sur le format du mot de passe", async () => {
     const user = {
       email: "password-test@efrei.net",
       username: "testUser",
@@ -81,7 +85,7 @@ describe("Test mot de passe valide inscription", () => {
 });
 
 describe("Test email valide inscription", () => {
-  test("Vérifier que l'email contient un @", async () => {
+  test("TEST-EMAIL-001 : Vérifier que l'email contient un @", async () => {
     const user = {
       email: "testefreinet",
       username: "testUser",
@@ -91,17 +95,8 @@ describe("Test email valide inscription", () => {
     expect(response.status).toBe(400);
     expect(response.body.message).toBe("Email must contain an @");
   });
-  test("Vérifier que l'email ne contienne qu'un seul @", async () => {
-    const user = {
-      email: "test@@efreinet",
-      username: "testUser",
-      password: "EfreiPwdTest2026$",
-    };
-    const response = await request(app).post("/api/auth/register").send(user);
-    expect(response.status).toBe(400);
-    expect(response.body.message).toBe("Email must contain exactly one @");
-  });
-  test("Vérifier que l'email contient un point", async () => {
+
+  test("TEST-EMAIL-002 : Vérifier que l'email contient un point", async () => {
     const user = {
       email: "test@efreinet",
       username: "testUser",
@@ -111,7 +106,19 @@ describe("Test email valide inscription", () => {
     expect(response.status).toBe(400);
     expect(response.body.message).toBe("Email must contain an dot after @");
   });
-  test("Vérifier que l'email respecte les règles sur le format imposé", async () => {
+
+  test("TEST-EMAIL-003 : Vérifier que l'email ne contienne qu'un seul @", async () => {
+    const user = {
+      email: "test@@efreinet",
+      username: "testUser",
+      password: "EfreiPwdTest2026$",
+    };
+    const response = await request(app).post("/api/auth/register").send(user);
+    expect(response.status).toBe(400);
+    expect(response.body.message).toBe("Email must contain exactly one @");
+  });
+
+  test("TEST-EMAIL-004 : Vérifier que l'email respecte les règles sur le format imposé", async () => {
     const user = {
       email: "email.test@efrei.net",
       username: "EmailtestUser",
@@ -122,7 +129,8 @@ describe("Test email valide inscription", () => {
     expect(response.body.message).toBe("Account created successfully");
     expect(response.body.token).toEqual(expect.any(String));
   });
-  test("Vérifier qu'un utilisateur ne peut pas créer un compte avec un email déjà existant", async () => {
+
+  test("TEST-EMAIL-005 : Vérifier qu'un utilisateur ne peut pas créer un compte avec un email déjà existant", async () => {
     const user = {
       email: "email.test@efrei.net",
       username: "Email2TestUser",
@@ -135,12 +143,13 @@ describe("Test email valide inscription", () => {
 });
 
 describe("Test de sécurité sur l'authentification", () => {
-  test("Vérifier que l'utilisateur est authentifié pour accéder aux pages sécurisées", async () => {
+  test("TEST-AUTH-006 : Vérifier que l'utilisateur est authentifié pour accéder aux pages sécurisées", async () => {
     const response = await request(app).get("/api/auth/me");
     expect(response.status).toBe(401);
     expect(response.body.code).toBe("UNAUTHORIZED");
   });
-  test("Vérifier que l'utilisateur connecté n'a pas accès a la session d'un autre utilisateur", async () => {
+
+  test("TEST-AUTH-007 : Vérifier que l'utilisateur connecté n'a pas accès a la session d'un autre utilisateur", async () => {
     const user1 = {
       username: "userSecurity1",
       email: "security1@efrei.net",
@@ -167,7 +176,8 @@ describe("Test de sécurité sur l'authentification", () => {
     expect(profile1.body.user.email).toBe(user1.email);
     expect(profile1.body.user.email).not.toBe(user2.email);
   });
-  test("Vérifier que le mot de pass utilisateur n'est pas stocké en clair dans la base de données", async () => {
+
+  test("TEST-AUTH-008 : Vérifier que le mot de pass utilisateur n'est pas stocké en clair dans la base de données", async () => {
     await User.deleteMany({});
     const user = {
       email: "hashmdp@efrei.net",
@@ -186,7 +196,7 @@ describe("Test de sécurité sur l'authentification", () => {
 });
 
 describe("Test de performance sur l'application et l'authentification", () => {
-  test("Vérifier que la connexion de plusieurs utilisateurs ne ralentisse pas l'application", async () => {
+  test("TEST-AUTH-003 : Vérifier que la connexion de plusieurs utilisateurs ne ralentisse pas l'application", async () => {
     const users = Array.from({ length: 10 }, (_, i) => ({
       email: `performance${i}@efrei.net`,
       username: `performanceUser${i}`,
@@ -209,7 +219,8 @@ describe("Test de performance sur l'application et l'authentification", () => {
     });
     expect(duree).toBeLessThan(5000);
   });
-  test("Vérifier que l'inscription de plusieurs utilisateurs ne ralentisse pas l'application", async () => {
+
+  test("TEST-AUTH-004 : Vérifier que l'inscription de plusieurs utilisateurs ne ralentisse pas l'application", async () => {
     const users = Array.from({ length: 10 }, (_, i) => ({
       email: `${i}performance@efrei.net`,
       username: `${i}performanceUser`,
@@ -233,7 +244,8 @@ describe("Test de performance sur l'application et l'authentification", () => {
     });
     expect(duree).toBeLessThan(5000);
   });
-  test("Vérifier que l'application conserve des perfomances satisfaisantes lors d'une utilisation prolongée", async () => {
+
+  test("TEST-AUTH-005 : Vérifier que l'application conserve des perfomances satisfaisantes lors d'une utilisation prolongée", async () => {
     const user = {
       email: "perfuser@efrei.net",
       username: "perfUser",
