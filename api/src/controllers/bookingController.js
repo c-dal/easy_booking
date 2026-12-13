@@ -123,10 +123,14 @@ async function createBooking(req, res) {
 
 async function cancelBooking(req, res) {
   try {
-    const booking = await BookingEntry.findOneAndDelete({
-      _id: req.params.bookingId,
-      userId: req.user.userId,
-    });
+    const booking = await Booking.findOneAndUpdate(
+      {
+        _id: req.params.bookingId,
+        user_id: req.user.id,
+      },
+      { $set: { status: "Annulée" } },
+      { returnDocument: "after" },
+    );
 
     if (!booking) {
       return sendError(
