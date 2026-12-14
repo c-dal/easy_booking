@@ -1,0 +1,64 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 673B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 631B 0.1s done
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 137B 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 2.51kB 0.0s done
+#5 DONE 0.1s
+
+#6 [development 1/5] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#6 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.1s done
+#6 DONE 0.1s
+
+#7 [development 3/5] COPY package*.json ./
+#7 CACHED
+
+#8 [development 4/5] RUN npm ci
+#8 CACHED
+
+#9 [development 2/5] WORKDIR /app
+#9 CACHED
+
+#10 [development 5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:2e24417f44ed9d6615c2fdedf69c6daafb12a10dd3241c76161d7a6b9d66bda6 0.0s done
+#11 exporting config sha256:73ba51a9700cfd565c7bdfb308a5c8cf78e7f80c91b288e5b1c4cba67f69745f done
+#11 exporting attestation manifest sha256:36f2f154ad2ea95d5b22a57f77187edfb84ffd1b2d05ebf58dd8930fdb51181d 0.1s done
+#11 exporting manifest list sha256:be288f67d7b0718abf3ef5848a1819cce4fff80dee3833bebc75fe91b2f381ac
+#11 exporting manifest list sha256:be288f67d7b0718abf3ef5848a1819cce4fff80dee3833bebc75fe91b2f381ac 0.0s done
+#11 naming to docker.io/library/easy_booking-frontend-test:latest done
+#11 unpacking to docker.io/library/easy_booking-frontend-test:latest 0.0s done
+#11 DONE 0.3s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 /app
+
+ ✓ src/tests/RoomSelect.test.jsx (3 tests) 339ms
+ ✓ src/tests/Rooms.test.jsx (4 tests) 450ms
+ ✓ src/tests/Booking.test.jsx (10 tests) 639ms
+
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+   Start at  21:49:19
+   Duration  3.11s (environment 55%, import 19%, tests 18%, transform 7%, worker 1%)
+
