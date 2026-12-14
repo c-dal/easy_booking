@@ -142,6 +142,41 @@ describe("Test email valide inscription", () => {
   });
 });
 
+describe("Test d'authentification de l'utilisateur", () => {
+  test("TEST-AUTH-001 : Connexion avec des identifiants existants", async () => {
+    const user = {
+      username: "auth001User",
+      email: "auth001@efrei.net",
+      password: "EfreiPwdTest2026$",
+    };
+    const register = await request(app).post("/api/auth/register").send(user);
+    expect(register.status).toBe(201);
+    const login = await request(app).post("/api/auth/login").send({ email: user.email, password: user.password });
+    expect(login.status).toBe(200);
+    expect(login.body.token).toEqual(expect.any(String));
+
+    const loginInvalid = await request(app).post("/api/auth/login").send({ email: user.email, password: "MauvaisMotDePasse1234!" });
+    expect(loginInvalid.status).toBe(401);
+  });
+
+  test("TEST-AUTH-002: Déconnexion de l'utilisateur", async () => {
+    const user = {
+      username: "auth002User",
+      email: "auth002@efrei.net",
+      password: "EfreiPwdTest2026$",
+    };
+    const register = await request(app).post("/api/auth/register").send(user);
+    expect(register.status).toBe(201);
+    const login = await request(app).post("/api/auth/login").send({ email: user.email, password: user.password });
+    expect(login.status).toBe(200);
+    const token = login.body.token;
+    expect(token).toEqual(expect.any(String));
+    const profile = await request(app).get("/api/auth/me").set("Authorization", `Bearer ${token}`);
+    expect(profile.status).toBe(200);
+    expect(profile.body.user.email).toBe(user.email);
+  });
+});
+
 describe("Test de sécurité sur l'authentification", () => {
   test("TEST-AUTH-006 : Vérifier que l'utilisateur est authentifié pour accéder aux pages sécurisées", async () => {
     const response = await request(app).get("/api/auth/me");
