@@ -23,7 +23,7 @@ describe("Filtres de chambres", () => {
     cleanup();
   });
 
-  test("Vérifier que les chambres s'affichent selon un critère de capacité", async () => {
+  test("TEST-ITF-001 : Vérifier que les chambres s'affichent selon un critère de capacité", async () => {
     render(
       <MemoryRouter>
         <Rooms />
@@ -42,7 +42,8 @@ describe("Filtres de chambres", () => {
     expect(screen.getByRole("heading", { name: "Salle B" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Salle C" })).toBeTruthy();
   });
-  test("Vérifier que les chambres s'affichent selon un critère de service", async () => {
+
+  test("TEST-ITF-002 : Vérifier que les chambres s'affichent selon un critère de service", async () => {
     render(
       <MemoryRouter>
         <Rooms />
@@ -61,7 +62,8 @@ describe("Filtres de chambres", () => {
     expect(screen.getByRole("heading", { name: "Salle A" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Salle C" })).toBeNull();
   });
-  test("Vérifier que les chambres s'affichent selon plusieurs critères", async () => {
+
+  test("TEST-ITF-003 : Vérifier que les chambres s'affichent selon plusieurs critères", async () => {
     render(
       <MemoryRouter>
         <Rooms />
@@ -84,7 +86,8 @@ describe("Filtres de chambres", () => {
     expect(screen.queryByRole("heading", { name: "Salle B" })).toBeNull();
     expect(screen.queryByRole("heading", { name: "Salle C" })).toBeNull();
   });
-  test("Vérifier que les filtres peuvent être réinitialisés", async () => {
+
+  test("TEST-ITF-004 : Vérifier que les filtres peuvent être réinitialisés", async () => {
     render(
       <MemoryRouter>
         <Rooms />
